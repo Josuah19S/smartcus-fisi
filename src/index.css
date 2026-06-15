@@ -1,0 +1,77 @@
+@import 'tailwindcss';
+
+/* ============================================================
+   SMARTCUS FISI — Sistema de diseño
+   Paleta: Azul Eléctrico (primario), Amarillo (alertas),
+   Gris Pizarra / Blanco (fondos y bordes).
+   Soporte dark / light mode mediante la clase .dark en <html>.
+   ============================================================ */
+
+@theme {
+  --color-electric-50: #eff6ff;
+  --color-electric-100: #dbeafe;
+  --color-electric-200: #bfdbfe;
+  --color-electric-300: #93c5fd;
+  --color-electric-400: #60a5fa;
+  --color-electric-500: #3b82f6;
+  --color-electric-600: #2563eb;
+  --color-electric-700: #1d4ed8;
+  --color-electric-800: #1e40af;
+  --color-electric-900: #1e3a8a;
+
+  --color-alert-300: #fde047;
+  --color-alert-400: #facc15;
+  --color-alert-500: #eab308;
+  --color-alert-600: #ca8a04;
+
+  --color-slate-deep: #0b1120;
+}
+
+/* La clase .dark activa el esquema oscuro de forma manual */
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light dark;
+}
+
+html,
+body,
+#root {
+  min-height: 100vh;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+@keyframes smartcus-pulse-alert {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(250, 204, 21, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 0 8px rgba(250, 204, 21, 0);
+  }
+}
+
+.animate-pulse-alert {
+  animation: smartcus-pulse-alert 1.6s ease-in-out infinite;
+}
+
+@keyframes smartcus-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-slide-in {
+  animation: smartcus-slide-in 0.28s ease-out both;
+}
